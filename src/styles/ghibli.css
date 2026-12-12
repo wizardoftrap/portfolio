@@ -981,3 +981,82 @@ html, body { overflow-x: clip; }
   .edu-grid > :last-child:nth-child(odd),
   .cert-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* ---- Cloud on the paper side ----
+   The still keeps going faintly under the paper side, and a soft white puff
+   of cloud sits behind the text, so it reads as mist, not a blank sheet. */
+@media (min-width: 761px) {
+  .scene-frame {
+    -webkit-mask-image:
+      linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 8%, rgba(0,0,0,.75) 14%, #000 21%, #000 79%, rgba(0,0,0,.75) 86%, rgba(0,0,0,.35) 92%, transparent 100%),
+      linear-gradient(90deg, #000 0%, #000 58%, rgba(0,0,0,.7) 62%, rgba(0,0,0,.5) 66%, rgba(0,0,0,.5) 100%);
+    mask-image:
+      linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 8%, rgba(0,0,0,.75) 14%, #000 21%, #000 79%, rgba(0,0,0,.75) 86%, rgba(0,0,0,.35) 92%, transparent 100%),
+      linear-gradient(90deg, #000 0%, #000 58%, rgba(0,0,0,.7) 62%, rgba(0,0,0,.5) 66%, rgba(0,0,0,.5) 100%);
+  }
+
+  .scene-caption { z-index: 1; }
+  .scene-caption::before {
+    content: '';
+    position: absolute;
+    inset: -90px -110px;
+    z-index: -1;
+    background:
+      radial-gradient(closest-side, color-mix(in srgb, var(--paper) 88%, transparent) 30%, color-mix(in srgb, var(--paper) 45%, transparent) 65%, transparent 100%);
+    pointer-events: none;
+  }
+
+  #experience::before, #skills::before, #projects::before,
+  #education::before, #certifications::before {
+    --fade-h: linear-gradient(90deg,
+      rgba(0,0,0,.5) 0%, rgba(0,0,0,.5) 36%, rgba(0,0,0,.7) 42%, #000 49%, #000 100%);
+  }
+
+  /* Cloud behind the content column, drawn over the faint still */
+  #experience::after, #skills::after, #projects::after,
+  #education::after, #certifications::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 55% at 30% 50%, color-mix(in srgb, var(--paper) 85%, transparent) 35%, color-mix(in srgb, var(--paper) 40%, transparent) 70%, transparent 100%);
+    pointer-events: none;
+  }
+}
+.scene-line, .scene-film, .section-head .section-title, .section-head .section-index, .section-head .section-jp, .group-label, .projects-more {
+  text-shadow: 0 0 2px var(--paper), 0 0 10px color-mix(in srgb, var(--paper) 70%, transparent);
+}
+
+/* ---- Phones: the same cloud behind scene captions and section titles ---- */
+@media (max-width: 760px) {
+  .scene-caption > * { background: none; padding: 0; border-radius: 0; }
+
+  .scene-caption,
+  .section-head { position: relative; z-index: 1; }
+
+  .scene-caption::before,
+  .section-head::before {
+    content: '';
+    position: absolute;
+    inset: -40px -24px;
+    z-index: -1;
+    background:
+      radial-gradient(closest-side, color-mix(in srgb, var(--paper) 88%, transparent) 35%, color-mix(in srgb, var(--paper) 45%, transparent) 70%, transparent 100%);
+    pointer-events: none;
+  }
+}
+
+/* Project notes read heavier than the rest: their peach tint is the most
+   saturated, so soften it and let a little more of the scene through */
+#projects { --card: 249, 236, 224; --card-n: 44, 36, 34; }
+#projects .project-featured, #projects .project-mini {
+  background:
+    radial-gradient(130% 100% at 15% 0%, rgba(255, 255, 255, 0.45), transparent 65%),
+    linear-gradient(160deg, rgba(var(--card), 0.88), rgba(var(--card), 0.8)) !important;
+}
+.dark-mode #projects .project-featured, .dark-mode #projects .project-mini {
+  background:
+    radial-gradient(130% 100% at 15% 0%, rgba(242, 196, 109, 0.06), transparent 65%),
+    linear-gradient(160deg, rgba(var(--card-n), 0.88), rgba(var(--card-n), 0.82)) !important;
+}

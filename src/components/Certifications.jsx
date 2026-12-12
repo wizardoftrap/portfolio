@@ -97,11 +97,7 @@ const Certifications = () => {
   return (
     <section id="certifications" className="section section--rose" ref={ref}>
       <div className="container">
-        <SectionHead
-          index="05"
-          title="Certifications"
-          meta={`${certificationsData.length} total`}
-        />
+        <SectionHead index="05" title="Certifications" />
 
         <div className="cert-grid">
           {certificationsData.map((cert, index) => (
