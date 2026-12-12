@@ -955,3 +955,29 @@ html, body { overflow-x: clip; }
 #projects .project-mini-body { padding: 0.6rem 0.25rem 0.2rem; }
 .group-label { margin: 0.6rem 0; }
 .cert-meta, .cert-issuer { font-size: 0.78rem; }
+
+/* ---- Less empty paper around the scenes ----
+   Shorter scenes, and each still runs further right so only the caption's
+   own column is left as paper. */
+:root { --scene-h: clamp(320px, 42vw, 600px); }
+@media (max-width: 760px) { :root { --scene-h: 78vw; } }
+
+@media (min-width: 761px) {
+  .scene-frame {
+    -webkit-mask-image:
+      linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 8%, rgba(0,0,0,.75) 14%, #000 21%, #000 79%, rgba(0,0,0,.75) 86%, rgba(0,0,0,.35) 92%, transparent 100%),
+      linear-gradient(90deg, #000 0%, #000 58%, rgba(0,0,0,.6) 62%, rgba(0,0,0,.2) 65%, transparent 68%);
+    mask-image:
+      linear-gradient(180deg, transparent 0%, rgba(0,0,0,.35) 8%, rgba(0,0,0,.75) 14%, #000 21%, #000 79%, rgba(0,0,0,.75) 86%, rgba(0,0,0,.35) 92%, transparent 100%),
+      linear-gradient(90deg, #000 0%, #000 58%, rgba(0,0,0,.6) 62%, rgba(0,0,0,.2) 65%, transparent 68%);
+  }
+  .scene-frame { height: var(--scene-h); }
+  .scene-caption { width: min(22vw, 300px); }
+}
+
+/* A lone last note spans the row instead of leaving a hole beside it */
+@media (min-width: 1000px) {
+  .skills-grid > :last-child:nth-child(odd),
+  .edu-grid > :last-child:nth-child(odd),
+  .cert-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
