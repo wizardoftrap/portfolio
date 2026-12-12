@@ -1,7 +1,7 @@
 // src/data/links.js — shared so a link change happens in one place
 
 export const RESUME_URL =
-  'https://drive.usercontent.google.com/u/0/uc?id=1DSwarxAUEqP9r2S-LgwnsGKLrIVjtZ_1&export=download';
+  'https://drive.usercontent.google.com/u/0/uc?id=1Ya11W4OP67JA4CN1sA_-1KoWrYjz9jVJ&export=download';
 
 export const EMAIL = 'shivprakashiitropar@gmail.com';
 

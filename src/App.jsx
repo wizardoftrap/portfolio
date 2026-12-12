@@ -8,6 +8,7 @@ import Education from './components/Education';
 import Skills from './components/Skills';
 import Certifications from './components/Certifications';
 import Footer from './components/Footer';
+import Scene from './components/Scene';
 import './App.css';
 
 const THEME_KEY = 'theme';
@@ -34,11 +35,17 @@ function App() {
 
       <main>
         <Hero />
+        <Scene day="majo002" film="Kiki's Delivery Service" caption="Every long road starts at a small garden gate." />
         <Experience />
+        <Scene day="totoro025" film="My Neighbor Totoro" caption="Some things you only find if you stay curious." />
         <Skills />
+        <Scene day="howl049" film="Howl's Moving Castle" caption="Built piece by piece, and still walking." />
         <Projects />
+        <Scene day="totoro002" film="My Neighbor Totoro" caption="Where it all began, a house full of wonder." />
         <Education />
+        <Scene day="kaguyahime006" film="The Tale of the Princess Kaguya" caption="Small seasons, quietly kept." />
         <Certifications />
+        <Scene day="majo001" night="totoro029" film="Kiki's Delivery Service / My Neighbor Totoro" caption="Thank you for walking this far." />
       </main>
 
       <Footer />

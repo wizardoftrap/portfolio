@@ -10,9 +10,9 @@ const experienceData = [
     location: 'Bengaluru',
     description: [
       'Built a multi-agent market research platform that orchestrates search, scraping, document processing, deduplication, sentiment analysis and human review into a single pipeline, delivering comprehensive, structured market insights and reports.',
+      'Built an omnichannel sales AI agent that talks to prospects over WhatsApp, web chat, email and voice with shared context across all channels. It answers from approved content, keeps a case per customer, books, moves and cancels demos on any channel including live calls, schedules follow-ups, takes action and follows up on its own, and hands hot leads to people.',
       'Developed an AI voice call agent using the LiveKit framework that handles interruptions, no-answers, rescheduling and warm transfers to human agents mid-call, supports multiple Indian languages, and runs at sub-second latency with post-call processing and knowledge base grounding.',
-      'Built an enterprise document intelligence platform on Django and PostgreSQL that extracts structured, versioned data from documents, ingests it into a knowledge graph and ontology, detects policy-to-policy conflicts with LLM-judged resolution, measures SOP coverage against the policies it implements and establishes cross references across domains based on multiple signals.',
-      'Created an agentic Journey based workflow layer on top of document intelligence with goal-driven mini-agents modeled as graph nodes executing document-grounded, gated and audit trailed process automation, with a feedback loop designed to learn from audit trails.'
+      'Built an enterprise document intelligence platform with structured document extraction and reconstruction under a version control system, knowledge graph ingestion, conflict detection among documents with LLM-judged resolution, and cross references across domains from multiple signals. On top of it, a multi-agent system with goal-driven sub-agents runs gated, audit-trailed process automation, with a feedback loop designed to learn from audit trails.'
     ],
     technologies: ['Agentic AI', 'GenAI', 'LLMs', 'Python', 'Django', 'PostgreSQL', 'LangGraph', 'LiveKit', 'Knowledge Graphs', 'RAG']
   }

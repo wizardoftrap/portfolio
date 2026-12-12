@@ -49,6 +49,8 @@ const Hero = () => {
 
   return (
     <section id="hero" className="hero section--lilac">
+      <div className="hero-still" aria-hidden="true" />
+      <p className="hero-credit">Spirited Away · © Studio Ghibli</p>
       <div className="container">
         <div className="hero-eyebrow">
           <img
@@ -60,6 +62,7 @@ const Hero = () => {
           />
           <span className="mono">Bengaluru, India · Available for work</span>
         </div>
+        <p className="hero-hello" lang="ja">こんにちは, hello there</p>
 
         <h1 className="hero-name">
           Shiv Prakash
