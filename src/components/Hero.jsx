@@ -86,7 +86,7 @@ const Hero = () => {
 
         <div className="hero-actions">
           <a href="#projects" className="btn btn-primary">
-            View Work
+            View work
           </a>
           <a
             href={RESUME_URL}

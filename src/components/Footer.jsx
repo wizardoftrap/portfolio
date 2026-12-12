@@ -10,10 +10,10 @@ const Footer = () => {
     <footer className="footer">
       <div className="container">
         <div className="footer-top">
-          <p className="footer-statement">Open to work.</p>
+          <p className="footer-statement">Open to work</p>
 
           <a href={`mailto:${EMAIL}`} className="footer-contact-link">
-            Get in Touch <FiArrowUpRight size={18} />
+            Get in touch <FiArrowUpRight size={18} />
           </a>
         </div>
 
